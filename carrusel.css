@@ -1,0 +1,205 @@
+/* =====================================================
+   Carrusel 3D de las variables de Descriptiva
+   Archivo nuevo: enlazarlo DESPUÉS de style.css
+   ===================================================== */
+
+.band.band-tunnel {
+    border-top: 0;
+    box-shadow: none;
+    background: linear-gradient(var(--band-hero), var(--band-mot));
+    padding: clamp(48px, 6vw, 94px) 16px clamp(60px, 7vw, 112px);
+    overflow: hidden;
+}
+.band-tunnel .photo-video {
+    opacity: 0.78;
+    pointer-events: none;
+}
+.tunnel-section {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.modo-coverflow.tunnel-stage { perspective: none; }
+.modo-coverflow .tunnel-track { transform-style: flat; }
+
+/* ---------- Escenario con perspectiva ---------- */
+.tunnel-stage {
+    --acento-rgb: 79, 216, 240;     /* el JS lo cambia según la tarjeta activa */
+    position: relative;
+    width: 100%;
+    height: 440px;
+    perspective: 1100px;
+    perspective-origin: 50% 50%;
+    overflow: visible;
+    cursor: grab;
+    touch-action: pan-y;            /* el scroll vertical sigue funcionando en el celular */
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+}
+
+.tunnel-stage.is-dragging { cursor: grabbing; }
+
+.tunnel-stage:focus-visible {
+    box-shadow: 0 0 0 2px var(--secondary) inset;
+    border-radius: 14px;
+}
+
+/* Resplandor suave detrás de la tarjeta activa (cambia de color con ella) */
+.tunnel-stage::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(75%, 820px);
+    height: 88%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(var(--acento-rgb), 0.30), rgba(var(--acento-rgb), 0.08) 55%, transparent 100%);
+    pointer-events: none;
+}
+
+.tunnel-track {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+/* ---------- Tarjetas ---------- */
+/* Cada tarjeta se coloca en el centro y el JS la mueve y la gira */
+.tunnel-slide {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 300px;                   /* debe coincidir con ANCHO_BASE en carrusel.js */
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.tunnel-slide .var-link { display: block; }
+.tunnel-slide .var-card {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid #ffffff24;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #1b2839, #243344);
+    transition: box-shadow .35s;
+}
+.tunnel-slide .var-card::before { content: none; }
+.tunnel-slide.is-active .var-card {
+    box-shadow: 0 16px 36px #0005, 0 0 44px rgba(var(--acento-rgb), .16);
+}
+.tunnel-slide.is-active .var-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #91e6f1, transparent 40%, #ffffff18 62%, #e3c69a);
+    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+.tunnel-slide .var-photo { height: 220px; position: relative; overflow: hidden; }
+.tunnel-slide .var-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tunnel-slide .var-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #101720ed;
+    color: white;
+    border-radius: 10px;
+    padding: 6px 11px;
+    z-index: 2;
+}
+.tunnel-slide .var-body { min-height: 188px; box-sizing: border-box; }
+
+.tunnel-dots {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 324px;
+}
+.tunnel-dots .tunnel-dot {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+}
+.tunnel-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffffff48;
+    transition: background .25s;
+}
+.tunnel-dot:hover::before { background: #ffffffa0; }
+.tunnel-dot.is-active::before { background: white; }
+.tunnel-dot:focus-visible { outline: 2px solid #91e6f1; }
+
+/* ---------- Controles ---------- */
+.tunnel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.tunnel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.tunnel-btn:hover {
+    border-color: rgba(79, 216, 240, 0.55);
+    color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.tunnel-btn:focus-visible,
+.tunnel-more:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.tunnel-more {
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tunnel-more:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 480px) {
+    .tunnel-controls { gap: 8px; margin-top: 8px; }
+    .tunnel-btn { flex: 0 0 38px; height: 38px; }
+    .tunnel-more { padding: 11px 10px; font-size: 12px; text-align: center; }
+}

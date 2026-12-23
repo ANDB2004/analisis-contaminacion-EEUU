@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FIGEMPA - Gestión Ambiental</title>
     <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="carrusel.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -53,64 +54,21 @@
             </section>
         </div>
 
-        <!-- Zona con foto de fondo: solo los hexágonos -->
-        <div class="photo-zone">
-            <video class="photo-video" autoplay muted loop playsinline preload="auto" poster="img/ciudad-noche.jpg" aria-hidden="true">
-                <source src="video/ciudad-noche.mp4" type="video/mp4">
-            </video>
-
-            <!-- Hexágonos -->
-            <div class="band band-hex">
-                <div class="hex-grid">
-
-                    <div class="hex-row">
-                        <a href="introduccion.html" class="hex-link">
-                            <div class="hex-outer"><div class="hex-inner">
-                                <i class="fa-solid fa-map-location-dot"></i>
-                                <h3>INTRODUCCIÓN</h3>
-                                <span class="hex-btn">ACCEDER</span>
-                            </div></div>
-                        </a>
-
-                        <a href="descriptiva.html" class="hex-link">
-                            <div class="hex-outer"><div class="hex-inner">
-                                <i class="fa-solid fa-chart-column"></i>
-                                <h3>ESTADÍSTICA<br>DESCRIPTIVA</h3>
-                                <span class="hex-btn">ACCEDER</span>
-                            </div></div>
-                        </a>
-
-                        <a href="inferencial.html" class="hex-link">
-                            <div class="hex-outer"><div class="hex-inner">
-                                <i class="fa-solid fa-magnifying-glass-chart"></i>
-                                <h3>ESTADÍSTICA<br>INFERENCIAL</h3>
-                                <span class="hex-btn">ACCEDER</span>
-                            </div></div>
-                        </a>
-                    </div>
-
-                    <div class="hex-row">
-                        <a href="regresion.html" class="hex-link">
-                            <div class="hex-outer"><div class="hex-inner">
-                                <i class="fa-solid fa-chart-line"></i>
-                                <h3>MODELOS DE<br>REGRESIÓN</h3>
-                                <span class="hex-btn">ACCEDER</span>
-                            </div></div>
-                        </a>
-
-                        <a href="machine-learning.html" class="hex-link">
-                            <div class="hex-outer"><div class="hex-inner">
-                                <i class="fa-solid fa-brain"></i>
-                                <h3>MACHINE<br>LEARNING</h3>
-                                <span class="hex-btn">ACCEDER</span>
-                            </div></div>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
+        <!-- Carrusel de variables -->
+<div class="band band-tunnel photo-zone">
+    <video class="photo-video" src="video/ciudad-noche.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <section class="tunnel-section" aria-label="Carrusel de variables de Estadística Descriptiva">
+        <div class="tunnel-stage" id="tunnel" tabindex="0" aria-roledescription="carrusel">
+            <div class="tunnel-track"></div>
         </div>
+
+        <div class="tunnel-controls">
+            <button class="tunnel-btn" id="tunnel-prev" type="button" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></button>
+            <a class="tunnel-more" href="descriptiva.html">Ver Estadística Descriptiva</a>
+            <button class="tunnel-btn" id="tunnel-next" type="button" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+</div>
 
         <!-- Motivación del proyecto -->
         <div class="band band-mot">
@@ -163,6 +121,7 @@
                 <a href="index.html">Inicio</a>
                 <a href="introduccion.html">Introducción</a>
                 <a href="descriptiva.html">Estadística descriptiva</a>
+                <a href="inferencial.html">Estadística inferencial</a>
                 <a href="contacto.html">Contáctanos</a>
             </div>
             <div class="footer-col">
@@ -177,5 +136,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="carrusel.js"></script>
 </body>
 </html>
