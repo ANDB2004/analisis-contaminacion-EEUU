@@ -6,6 +6,22 @@
     <title>Estadística Inferencial - FIGEMPA</title>
     <link rel="stylesheet" href="style.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .var-grid-modelos > .var-link.var-card-wide .var-card-main {
+            flex: 1;
+            min-height: 298px;
+        }
+        @media (min-width: 901px) and (max-width: 1100px) {
+            .var-grid-modelos > .var-link.var-card-wide .var-card-main { min-height: 312px; }
+        }
+        @media (max-width: 600px) {
+            .var-grid-modelos > .var-link.var-card-wide .var-photo { aspect-ratio: 1 / 1; }
+            .var-grid-modelos > .var-link.var-card-wide .var-body { min-height: 178px; }
+            .var-grid-modelos > .var-link.var-card-wide:last-child .var-photo { aspect-ratio: 1 / 1.17; }
+        }
+        .var-card-wide .var-title,
+        .var-card-wide .var-facts { margin-top: auto; }
+    </style>
 </head>
 <body>
     <div class="dashboard-container">
@@ -60,17 +76,17 @@
             </article>
         </a>
 
-        <!-- TARJETA 2: Primera hora de O₃ (cada 3 horas) · Binomial y Poisson · imagen: img/inferencial-o3-hora-cada-3.jpg -->
-        <a class="var-link" href="https://rpubs.com/Alexbenjamin03/primerahoramaximao3modeloestadistico" target="_blank" rel="noopener" aria-label="Primera hora de O₃ cada 3 horas (se abre en una pestaña nueva)">
+        <!-- TARJETA 2: Primera hora máxima de O₃ · Poisson · imagen: img/inferencial-o3-hora-cada-3.jpg -->
+        <a class="var-link" href="https://rpubs.com/Alexbenjamin03/PRIMERAHORAMAXIMADE03MODELO" target="_blank" rel="noopener" aria-label="Primera hora máxima de O₃ (se abre en una pestaña nueva)">
             <article class="var-card">
                 <div class="var-photo">
                     <span class="var-photo-label">Espacio para la imagen</span>
-                    <img src="img/inferencial-o3-hora-cada-3.jpg" alt="Primera hora de O₃ (cada 3 horas)" onerror="this.style.display='none'">
+                    <img src="img/inferencial-o3-hora-cada-3.jpg" alt="Primera hora máxima de O₃" onerror="this.style.display='none'">
                     <span class="var-badge">O₃</span>
                 </div>
                 <div class="var-body">
-                    <h4 class="var-title">PRIMERA HORA DE O₃ (CADA 3 HORAS)</h4>
-                    <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelos binomial y de Poisson</p>
+                    <h4 class="var-title">PRIMERA HORA MÁXIMA DE O₃</h4>
+                    <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelo de Poisson</p>
                     <div class="var-facts">
                         <span><i class="fa-solid fa-hashtag"></i> Cuantitativa</span>
                         <span><i class="fa-solid fa-list-ol"></i> Discreta</span>
@@ -79,86 +95,66 @@
             </article>
         </a>
 
-         <!-- TARJETA 3: Primer valor máximo de O₃ · Poisson · imagen: img/inferencial-o3-valor-maximo.jpg -->
-        <a class="var-link" href="https://rpubs.com/as_BorjaH/1483434" target="_blank" rel="noopener" aria-label="Primer valor máximo de O₃ (se abre en una pestaña nueva)">
+         <!-- TARJETA 3: Primera hora máxima de SO₂ · Geométrico y Poisson · imagen: img/so2-hora-maxima.jpg -->
+        <a class="var-link" href="https://rpubs.com/Alexbenjamin03/PRIMERAHORAMAXIMADESO2" target="_blank" rel="noopener" aria-label="Primera hora máxima de SO₂ (se abre en una pestaña nueva)">
             <article class="var-card">
                 <div class="var-photo">
                     <span class="var-photo-label">Espacio para la imagen</span>
-                    <img src="img/inferencial-o3-valor-maximo.jpg" alt="Primer valor máximo de O₃" onerror="this.style.display='none'">
-                    <span class="var-badge">O₃</span>
+                    <img src="img/so2-hora-maxima.jpg" alt="Primera hora máxima de SO₂" onerror="this.style.display='none'">
+                    <span class="var-badge">SO₂</span>
                 </div>
                 <div class="var-body">
-                    <h4 class="var-title">PRIMER VALOR MÁXIMO DE O₃</h4>
-                    <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelo de Poisson</p>
-                    <div class="var-facts">
-                        <span><i class="fa-solid fa-hashtag"></i> Cuantitativa</span>
-                        <span><i class="fa-solid fa-wave-square"></i> Continua</span>
-                    </div>
-                </div>
-            </article>
-            </a>
-
-                <!-- TARJETA 4 (ancha): Primera hora máxima de CO · 2 partes · imagen: img/inferencial-co-hora-maxima.jpg -->
-        <article class="var-card var-card-wide">
-            <div class="var-card-main">
-                <div class="var-photo">
-                    <span class="var-photo-label">Espacio para la imagen</span>
-                    <img src="img/inferencial-co-hora-maxima.jpg" alt="Primera hora máxima de CO" onerror="this.style.display='none'">
-                    <span class="var-badge">CO</span>
-                </div>
-                <div class="var-body">
-                    <h4 class="var-title">PRIMERA HORA MÁXIMA DE CO</h4>
+                    <h4 class="var-title">PRIMERA HORA MÁXIMA DE SO₂</h4>
                     <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelos geométrico y de Poisson</p>
                     <div class="var-facts">
                         <span><i class="fa-solid fa-hashtag"></i> Cuantitativa</span>
                         <span><i class="fa-solid fa-list-ol"></i> Discreta</span>
                     </div>
                 </div>
-            </div>
-            <div class="var-parts">
-                <a class="var-part" href="https://rpubs.com/Alexbenjamin03/PRIMERAHORAMAXIMADECOPARTE1MODELOESTADISTICO" target="_blank" rel="noopener" aria-label="Parte 1: modelo geométrico, horas 0 a 15 (se abre en una pestaña nueva)">
-                    <span><strong>Parte 1</strong><small>Modelo geométrico · Horas 0 a 15</small></span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-                <a class="var-part" href="https://rpubs.com/Alexbenjamin03/primera-hora-maxima-de-co-parte-2" target="_blank" rel="noopener" aria-label="Parte 2: modelos geométrico y de Poisson, horas 16 a 23 (se abre en una pestaña nueva)">
-                    <span><strong>Parte 2</strong><small>Modelos geométrico y de Poisson · Horas 16 a 23</small></span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            </div>
-        </article>
+            </article>
+            </a>
 
-        <!-- TARJETA 5 (ancha): Primera hora máxima de NO₂ · 3 partes · imagen: img/inferencial-no2-hora-maxima.jpg -->
-        <article class="var-card var-card-wide">
-            <div class="var-card-main">
-                <div class="var-photo">
-                    <span class="var-photo-label">Espacio para la imagen</span>
-                    <img src="img/inferencial-no2-hora-maxima.jpg" alt="Primera hora máxima de NO₂" onerror="this.style.display='none'">
-                    <span class="var-badge">NO₂</span>
-                </div>
-                <div class="var-body">
-                    <h4 class="var-title">PRIMERA HORA MÁXIMA DE NO₂</h4>
-                    <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelos geométrico, de Poisson y binomial</p>
-                    <div class="var-facts">
-                        <span><i class="fa-solid fa-hashtag"></i> Cuantitativa</span>
-                        <span><i class="fa-solid fa-list-ol"></i> Discreta</span>
+                <!-- TARJETA 4 (ancha): Primera hora máxima de CO · imagen: img/inferencial-co-hora-maxima.jpg -->
+        <a class="var-link var-card-wide" href="https://rpubs.com/Alexbenjamin03/PRIMERAHORAMAXIMADECO" target="_blank" rel="noopener" aria-label="Primera hora máxima de CO (se abre en una pestaña nueva)">
+            <article class="var-card">
+                <div class="var-card-main">
+                    <div class="var-photo">
+                        <span class="var-photo-label">Espacio para la imagen</span>
+                        <img src="img/inferencial-co-hora-maxima.jpg" alt="Primera hora máxima de CO" onerror="this.style.display='none'">
+                        <span class="var-badge">CO</span>
+                    </div>
+                    <div class="var-body">
+                        <h4 class="var-title">PRIMERA HORA MÁXIMA DE CO</h4>
+                        <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelos geométrico y de Poisson</p>
+                        <div class="var-facts">
+                            <span><i class="fa-solid fa-hashtag"></i> Cuantitativa</span>
+                            <span><i class="fa-solid fa-list-ol"></i> Discreta</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="var-parts">
-                <a class="var-part" href="https://rpubs.com/Alexbenjamin03/PRIMERAHORAMAXIMADENO2MODELOESTADISTICO" target="_blank" rel="noopener" aria-label="Parte 1: modelo geométrico, horas 0 a 3 (se abre en una pestaña nueva)">
-                    <span><strong>Parte 1</strong><small>Modelo geométrico · Horas 0 a 3</small></span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-                <a class="var-part" href="https://rpubs.com/Alexbenjamin03/MODELOPOISSONPRIMERAHORADENO2PRT2" target="_blank" rel="noopener" aria-label="Parte 2: modelo de Poisson, horas 4 a 14 (se abre en una pestaña nueva)">
-                    <span><strong>Parte 2</strong><small>Modelo de Poisson · Horas 4 a 14</small></span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-                <a class="var-part" href="https://rpubs.com/Alexbenjamin03/MODELOSESTADISTICOSPRIMERAHORAMAXIMADENO2PRT3" target="_blank" rel="noopener" aria-label="Parte 3: modelos binomial y de Poisson, horas 15 a 23 (se abre en una pestaña nueva)">
-                    <span><strong>Parte 3</strong><small>Modelos binomial y de Poisson · Horas 15 a 23</small></span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            </div>
-        </article>
+            </article>
+        </a>
+
+        <!-- TARJETA 5 (ancha): Primera hora máxima de NO₂ · imagen: img/inferencial-no2-hora-maxima.jpg -->
+        <a class="var-link var-card-wide" href="https://rpubs.com/Alexbenjamin03/1483948" target="_blank" rel="noopener" aria-label="Primera hora máxima de NO₂ (se abre en una pestaña nueva)">
+            <article class="var-card">
+                <div class="var-card-main">
+                    <div class="var-photo">
+                        <span class="var-photo-label">Espacio para la imagen</span>
+                        <img src="img/inferencial-no2-hora-maxima.jpg" alt="Primera hora máxima de NO₂" onerror="this.style.display='none'">
+                        <span class="var-badge">NO₂</span>
+                    </div>
+                    <div class="var-body">
+                        <h4 class="var-title">PRIMERA HORA MÁXIMA DE NO₂</h4>
+                        <p class="var-gas"><i class="fa-solid fa-dice"></i> Modelos geométrico y de Poisson</p>
+                        <div class="var-facts">
+                            <span><i class="fa-solid fa-hashtag"></i> Cuantitativa</span>
+                            <span><i class="fa-solid fa-list-ol"></i> Discreta</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </a>
 
     </div>
 
